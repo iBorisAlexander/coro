@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repertorio del Coro</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+
+<body>
+
+<header class="barra-superior">
+  <div class="contenedor barra-contenido">
+
+    <a href="/" class="marca">
+      <span class="marca-icono">🎵</span>
+      <span>Coro</span>
+    </a>
+
+    <nav class="menu-publico">
+      <a href="#repertorio">Alabanzas</a>
+      <a href="#recomendar">Recomendar</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="contenedor hero-contenido">
+
+    <span class="sobrelinea">
+      REPERTORIO DEL CORO
+    </span>
+
+    <h1>
+      Encuentra una alabanza rápido.
+    </h1>
+
+    <p>
+      Busca por nombre, artista, tono o categoría.
+      Cada canción está organizada por secciones para
+      que sea fácil seguirla mientras cantas.
+    </p>
+
+    <div class="buscador-principal">
+      <span>🔎</span>
+
+      <input
+        id="buscar"
+        type="search"
+        placeholder="Buscar alabanza..."
+        autocomplete="off"
+      >
+    </div>
+
+  </div>
+</section>
+
+<section
+  id="repertorio"
+  class="contenedor seccion"
+>
+
+  <div class="cabecera-seccion">
+
+    <div>
+      <span class="sobrelinea">
+        ALABANZAS
+      </span>
+
+      <h2>
+        Repertorio
+      </h2>
+    </div>
+
+    <span
+      id="contador"
+      class="contador"
+    >
+      0 alabanzas
+    </span>
+
+  </div>
+
+  <div class="filtros">
+
+    <select id="categoria">
+
+      <option value="">
+        Todas las categorías
+      </option>
+
+      <option value="Nuestras">
+        Nuestras
+      </option>
+
+      <option value="Alabanza">
+        Alabanza
+      </option>
+
+      <option value="Adoración">
+        Adoración
+      </option>
+
+      <option value="Comunión">
+        Comunión
+      </option>
+
+      <option value="Especial">
+        Especial
+      </option>
+
+    </select>
+
+    <input
+      id="tono"
+      type="text"
+      placeholder="Tono, por ejemplo G"
+    >
+
+  </div>
+
+  <div
+    id="lista-alabanzas"
+    class="rejilla-alabanzas"
+  >
+  </div>
+
+</section>
+
+<section
+  id="recomendar"
+  class="seccion fondo-blanco"
+>
+
+  <div class="contenedor">
+
+    <div class="tarjeta-formulario">
+
+      <span class="sobrelinea">
+        RECOMENDACIONES
+      </span>
+
+      <h2>
+        ¿Falta alguna alabanza?
+      </h2>
+
+      <p>
+        Puedes enviar una recomendación.
+        El administrador la revisará antes
+        de agregarla al repertorio.
+      </p>
+
+      <form id="form-recomendacion">
+
+        <label>
+
+          Nombre de la alabanza
+
+          <input
+            id="recomendacion-nombre"
+            required
+            placeholder="Nombre de la alabanza"
+          >
+
+        </label>
+
+        <label>
+
+          Artista o autor
+
+          <input
+            id="recomendacion-artista"
+            placeholder="Opcional"
+          >
+
+        </label>
+
+        <label>
+
+          Comentario
+
+          <textarea
+            id="recomendacion-comentario"
+            rows="4"
+            placeholder="Opcional"
+          ></textarea>
+
+        </label>
+
+        <button
+          class="boton boton-principal"
+          type="submit"
+        >
+          Enviar recomendación
+        </button>
+
+        <p
+          id="mensaje-recomendacion"
+          class="mensaje"
+        ></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="pie">
+
+  <div class="contenedor">
+    Repertorio del coro
+  </div>
+
+</footer>
+
+<script src="/js/publico.js"></script>
+
+</body>
+</html>

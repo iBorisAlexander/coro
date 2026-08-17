@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Administración del Coro
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="/css/estilos.css"
+  >
+
+</head>
+
+<body class="admin-body">
+
+<section
+  id="vista-login"
+  class="vista-login"
+>
+
+  <form
+    id="form-login"
+    class="tarjeta-login"
+  >
+
+    <div class="logo-login">
+      🎵
+    </div>
+
+    <span class="sobrelinea">
+      ADMINISTRACIÓN
+    </span>
+
+    <h1>
+      Iniciar sesión
+    </h1>
+
+    <p>
+      Esta sección es solamente para el administrador.
+    </p>
+
+    <label>
+
+      Usuario
+
+      <input
+        id="login-usuario"
+        required
+        autocomplete="username"
+      >
+
+    </label>
+
+    <label>
+
+      Contraseña
+
+      <input
+        id="login-password"
+        type="password"
+        required
+        autocomplete="current-password"
+      >
+
+    </label>
+
+    <button
+      type="submit"
+      class="boton boton-principal boton-ancho"
+    >
+      Entrar
+    </button>
+
+    <p
+      id="login-mensaje"
+      class="mensaje"
+    ></p>
+
+    <a
+      class="volver"
+      href="/"
+    >
+      ← Volver al repertorio
+    </a>
+
+  </form>
+
+</section>
+
+<div
+  id="vista-admin"
+  class="oculto"
+>
+
+<header class="barra-superior">
+
+  <div class="contenedor barra-contenido">
+
+    <a
+      href="/"
+      class="marca"
+    >
+      🎵 Coro
+    </a>
+
+    <div class="acciones-cabecera">
+
+      <a
+        href="/"
+        class="volver"
+      >
+        Vista coristas
+      </a>
+
+      <button
+        id="cerrar-sesion"
+        class="boton boton-secundario"
+      >
+        Salir
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main class="contenedor seccion">
+
+  <div class="cabecera-seccion">
+
+    <div>
+
+      <span class="sobrelinea">
+        PANEL PRIVADO
+      </span>
+
+      <h1>
+        Administración
+      </h1>
+
+      <p>
+        Desde aquí puedes controlar todo el repertorio.
+      </p>
+
+    </div>
+
+  </div>
+
+  <nav class="tabs-admin">
+
+    <button
+      class="tab-admin activo"
+      data-tab="alabanzas"
+    >
+      🎵 Alabanzas
+    </button>
+
+    <button
+      class="tab-admin"
+      data-tab="agregar"
+    >
+      ➕ Agregar
+    </button>
+
+    <button
+      class="tab-admin"
+      data-tab="recomendaciones"
+    >
+      💡 Recomendaciones
+    </button>
+
+  </nav>
+
+  <section
+    id="panel-alabanzas"
+    class="panel-admin"
+  >
+
+    <div class="barra-acciones-admin">
+
+      <input
+        id="buscar-admin"
+        type="search"
+        placeholder="Buscar alabanza..."
+      >
+
+      <button
+        id="boton-nueva"
+        class="boton boton-principal"
+      >
+        + Nueva
+      </button>
+
+    </div>
+
+    <div
+      id="lista-admin"
+      class="lista-admin"
+    ></div>
+
+  </section>
+
+  <section
+    id="panel-agregar"
+    class="panel-admin oculto"
+  >
+
+    <form
+      id="form-alabanza"
+      class="formulario-admin"
+    >
+
+      <input
+        id="alabanza-id"
+        type="hidden"
+      >
+
+      <div class="rejilla-formulario">
+
+        <label>
+
+          Nombre *
+
+          <input
+            id="alabanza-nombre"
+            required
+          >
+
+        </label>
+
+        <label>
+
+          Categoría
+
+          <select id="alabanza-categoria">
+
+            <option>
+              Nuestras
+            </option>
+
+            <option>
+              Alabanza
+            </option>
+
+            <option>
+              Adoración
+            </option>
+
+            <option>
+              Comunión
+            </option>
+
+            <option>
+              Especial
+            </option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Tono
+
+          <input
+            id="alabanza-tono"
+            placeholder="Ej. G"
+          >
+
+        </label>
+
+        <label>
+
+          Artista / autor
+
+          <input id="alabanza-artista">
+
+        </label>
+
+        <label>
+
+          Enlace de referencia
+
+          <input
+            id="alabanza-enlace"
+            type="url"
+            placeholder="YouTube, Google Drive, OneDrive..."
+          >
+
+        </label>
+
+      </div>
+
+      <div class="editor-secciones">
+
+        <div class="cabecera-seccion cabecera-pequena">
+
+          <div>
+
+            <span class="sobrelinea">
+              LETRA
+            </span>
+
+            <h2>
+              Secciones
+            </h2>
+
+          </div>
+
+          <button
+            id="agregar-seccion"
+            type="button"
+            class="boton boton-secundario"
+          >
+            + Agregar sección
+          </button>
+
+        </div>
+
+        <div id="contenedor-secciones"></div>
+
+      </div>
+
+      <div class="acciones-formulario">
+
+        <button
+          type="submit"
+          class="boton boton-principal"
+        >
+          Guardar alabanza
+        </button>
+
+        <button
+          id="cancelar-edicion"
+          type="button"
+          class="boton boton-secundario"
+        >
+          Cancelar
+        </button>
+
+      </div>
+
+      <p
+        id="mensaje-formulario"
+        class="mensaje"
+      ></p>
+
+    </form>
+
+  </section>
+
+  <section
+    id="panel-recomendaciones"
+    class="panel-admin oculto"
+  >
+
+    <div
+      id="lista-recomendaciones"
+      class="lista-admin"
+    ></div>
+
+  </section>
+
+</main>
+
+</div>
+
+<script src="/js/admin.js"></script>
+
+</body>
+</html>
